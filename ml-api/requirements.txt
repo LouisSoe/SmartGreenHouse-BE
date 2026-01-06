@@ -1,0 +1,10 @@
+Flask
+torch==2.3.1+cpu
+torchvision==0.18.1+cpu
+--extra-index-url https://download.pytorch.org/whl/cpu
+opencv-python
+Pillow
+numpy
+Werkzeug
+gunicorn
+apache-iotdb

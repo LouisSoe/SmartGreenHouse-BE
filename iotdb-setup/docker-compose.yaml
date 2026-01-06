@@ -1,0 +1,43 @@
+version: "3"
+services:
+  iotdb:
+    image: apache/iotdb:latest
+    container_name: iotdb
+    ports:
+      - "6667:6667"
+      - "31999:31999"
+    environment:
+      - cn_internal_address=iotdb
+      - cn_seed_config_node=iotdb:10710
+      - cn_internal_port=10710
+      - cn_consensus_port=10720
+      - dn_rpc_address=iotdb
+      - dn_internal_address=iotdb
+      - dn_seed_config_node=iotdb:10710
+      - dn_internal_port=10730
+      - dn_mpp_data_exchange_port=10740
+      - dn_schema_region_consensus_port=10750
+      - dn_data_region_consensus_port=10760
+      - dn_rpc_port=6667
+    volumes:
+      - ./iotdb-data:/iotdb/data
+      - ./iotdb-logs:/iotdb/logs
+    restart: unless-stopped
+    networks:
+      - iotdb-net
+  mosquitto:
+    image: eclipse-mosquitto:latest
+    container_name: mosquitto
+    ports:
+      - "1883:1883"      # MQTT
+      - "9001:9001"      # WebSocket
+    volumes:
+      - ./mosquitto/config:/mosquitto/config
+      - ./mosquitto/data:/mosquitto/data
+      - ./mosquitto/log:/mosquitto/log
+    restart: unless-stopped
+    networks:
+      - iotdb-net
+networks:
+  iotdb-net:
+    driver: bridge

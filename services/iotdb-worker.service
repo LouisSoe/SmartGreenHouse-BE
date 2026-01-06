@@ -1,0 +1,19 @@
+# /etc/systemd/system/iotdb-worker.service
+[Unit]
+Description=MQTT to IoTDB Worker
+After=network.target mosquitto.service iotdb.service
+Wants=mosquitto.service iotdb.service
+
+[Service]
+Type=simple
+User=www-data
+WorkingDirectory=/var/www/iotdb-worker
+Environment="PATH=/var/www/iotdb-worker/venv/bin"
+ExecStart=/var/www/iotdb-worker/venv/bin/python mqtt-to-iotdb.py
+Restart=always
+RestartSec=10
+StandardOutput=append:/var/log/iotdb-worker/output.log
+StandardError=append:/var/log/iotdb-worker/error.log
+
+[Install]
+WantedBy=multi-user.target

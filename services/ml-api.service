@@ -1,0 +1,16 @@
+# /etc/systemd/system/ml-api.service
+[Unit]
+Description=Flask ML API with Gunicorn
+After=network.target
+
+[Service]
+Type=notify
+User=www-data
+WorkingDirectory=/var/www/ml-api
+Environment="PATH=/var/www/ml-api/venv/bin"
+ExecStart=/var/www/ml-api/venv/bin/gunicorn --workers 2 --bind 127.0.0.1:8000 --timeout 120 app:app
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

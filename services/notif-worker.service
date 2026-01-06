@@ -1,0 +1,19 @@
+# /etc/systemd/system/notif-worker.service
+[Unit]
+Description=MQTT Notification Worker
+After=network.target mosquitto.service
+Wants=mosquitto.service
+
+[Service]
+Type=simple
+User=www-data
+WorkingDirectory=/var/www/notif-worker
+Environment="PATH=/var/www/notif-worker/venv/bin"
+ExecStart=/var/www/notif-worker/venv/bin/python worker-notif.py
+Restart=always
+RestartSec=10
+StandardOutput=append:/var/log/notif-worker/output.log
+StandardError=append:/var/log/notif-worker/error.log
+
+[Install]
+WantedBy=multi-user.target
